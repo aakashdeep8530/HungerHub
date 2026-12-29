@@ -58,6 +58,14 @@ If your database already has dishes priced in dollars, run `npm run seed -- --up
 `STRIPE_SECRET_KEY` is optional: without it the site offers Cash on Delivery only. Card payments are charged in INR.
 To promote an existing account to admin: `npm run make-admin -- you@example.com`.
 
+### Admin login (local demo)
+
+| Username (email) | Password |
+| --- | --- |
+| `admin@gmail.com` | `Admin@123` |
+
+To use this login, set these values as `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env` before running `npm run seed`, then sign in to the admin panel. For local use only: choose a different password for any deployed site.
+
 Frontend (customer site) and admin panel
 
 ```bash
