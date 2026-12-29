@@ -1,0 +1,17 @@
+.verify {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--brand);
+}
+.verify .spinner {
+  width: 56px;
+  height: 56px;
+  border-width: 5px;
+}
+.verify p {
+  color: var(--text-2);
+}

@@ -1,0 +1,136 @@
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+.login-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ff7a4d 0%, var(--brand) 45%, #e63e1c 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 56px;
+}
+.login-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.login-hero-logo {
+  align-self: flex-start;
+}
+.login-hero h2 {
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.login-hero ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 16px;
+}
+.login-hero li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.login-hero li span {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+}
+.login-blob {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+.login-blob.one {
+  width: 420px;
+  height: 420px;
+  right: -140px;
+  top: -120px;
+}
+.login-blob.two {
+  width: 300px;
+  height: 300px;
+  left: -90px;
+  bottom: -110px;
+  background: rgba(255, 181, 71, 0.35);
+}
+
+.login-panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+}
+.login-theme {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+.login-form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeUp 0.5s var(--ease);
+}
+.login-form h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 6px;
+}
+.login-form-logo {
+  display: none !important;
+  align-self: flex-start;
+}
+.login-password {
+  position: relative;
+}
+.login-password .input {
+  padding-right: 48px;
+}
+.login-password .icon-btn {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+}
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-50);
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+  .login-hero {
+    display: none;
+  }
+  .login-form-logo {
+    display: inline-flex !important;
+  }
+}

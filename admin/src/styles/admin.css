@@ -1,0 +1,302 @@
+/* Admin-specific primitives layered on top of the shared design tokens (index.css). */
+
+:root {
+  --sidebar-w: 260px;
+  --topbar-h: 72px;
+}
+
+/* ---------- Page scaffolding ---------- */
+.admin-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeUp 0.45s var(--ease);
+}
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.page-head h2 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.page-head p {
+  color: var(--text-2);
+  font-size: 15px;
+}
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.card-pad {
+  padding: 22px;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.card-head h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.card-head .muted {
+  font-size: 14px;
+}
+.link {
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.search-box {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+.search-box svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  pointer-events: none;
+}
+.search-box .input {
+  padding-left: 42px;
+  border-radius: var(--radius-full);
+}
+.toolbar .select {
+  width: auto;
+  min-width: 160px;
+  border-radius: var(--radius-full);
+}
+.chip-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.chip .count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-grid;
+  place-items: center;
+}
+.chip.active .count {
+  background: rgba(255, 255, 255, 0.18);
+  color: inherit;
+}
+
+/* ---------- Data table (stacks into cards on mobile) ---------- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.data-table th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.data-table tbody tr {
+  transition: background 0.15s;
+}
+.data-table tbody tr:hover {
+  background: var(--surface-2);
+}
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.data-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+
+@media (max-width: 760px) {
+  .data-table thead {
+    display: none;
+  }
+  .data-table,
+  .data-table tbody,
+  .data-table tr,
+  .data-table td {
+    display: block;
+    width: 100%;
+  }
+  .data-table tr {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table tbody tr:last-child {
+    border-bottom: none;
+  }
+  .data-table td {
+    border: none;
+    padding: 6px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+  }
+  .data-table td[data-label]::before {
+    content: attr(data-label);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-3);
+    text-align: left;
+  }
+  .data-table td.cell-main {
+    text-align: left;
+  }
+  .data-table .num {
+    text-align: right;
+  }
+}
+
+/* ---------- Misc ---------- */
+.thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+.thumb-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+/* IDs and codes: keep the brand font, but with fixed-width digits */
+.mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.text-strong {
+  font-weight: 600;
+}
+.text-3 {
+  color: var(--text-3);
+}
+.icon-btn.sm {
+  width: 36px;
+  height: 36px;
+}
+.icon-btn.danger:hover {
+  background: var(--danger-50);
+  color: var(--danger);
+}
+.icon-btn.brand:hover {
+  background: var(--brand-50);
+  color: var(--brand);
+}
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+.form-error {
+  color: var(--danger);
+  font-size: 13px;
+}
+.field-hint {
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+.input-affix {
+  position: relative;
+}
+.input-affix > span {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  font-weight: 500;
+  pointer-events: none;
+}
+.input-affix .input {
+  padding-left: 32px;
+}
+.select {
+  appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238f847b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+
+/* soft tinted icon tiles */
+.tone-brand { background: var(--brand-50); color: var(--brand); }
+.tone-info { background: var(--info-50); color: var(--info); }
+.tone-success { background: var(--success-50); color: var(--success); }
+.tone-warning { background: var(--warning-50); color: var(--warning); }
+.tone-danger { background: var(--danger-50); color: var(--danger); }
+.badge {
+  white-space: nowrap;
+}
+/* native controls (date picker, scrollbars) follow the theme */
+[data-theme="dark"] {
+  color-scheme: dark;
+}

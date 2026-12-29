@@ -1,0 +1,72 @@
+.list-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.list-subbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.food-table .food-cell {
+  min-width: 280px;
+  max-width: 460px;
+}
+.food-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.food-table tr.is-soldout .thumb {
+  filter: grayscale(0.9);
+  opacity: 0.6;
+}
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.rating .text-3 {
+  font-weight: 400;
+}
+.row-actions {
+  display: inline-flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+@media (max-width: 760px) {
+  .food-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+  .food-table td.cell-main {
+    grid-column: 1 / -1;
+    padding-bottom: 10px;
+  }
+  .food-table td[data-label="Actions"] {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    padding-top: 4px;
+  }
+  .food-table td[data-label="Actions"]::before {
+    display: none;
+  }
+  .food-table .food-cell {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
+  .food-desc {
+    -webkit-line-clamp: 2;
+  }
+  .list-toolbar .select {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+}

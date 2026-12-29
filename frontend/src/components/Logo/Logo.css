@@ -1,0 +1,29 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.logo-mark {
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 0.38em;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  box-shadow: 0 0.2em 0.6em -0.25em rgba(255, 90, 54, 0.8);
+  flex-shrink: 0;
+}
+.logo-mark svg {
+  width: 0.92em;
+  height: 0.92em;
+}
+.logo-text {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.logo-text span {
+  color: var(--brand);
+}
