@@ -8,6 +8,8 @@ COPY . .
 # Stage 2: Final
 FROM node:18-alpine
 WORKDIR /app
-COPY --from=builder /app .
+RUN chown -R node:node /app
+COPY --from=builder --chown=node:node /app .
 EXPOSE 4000
+USER node
 CMD ["node", "server.js"]
