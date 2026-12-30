@@ -30,9 +30,40 @@ jobs:
       - name: check sonarqube quality gate
         uses: SonarSource/sonarqube-quality-gate-action@v1
      
-      # docker build
+    # docker build
       - name: Docker image build
         run: |
           sudo docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }} ./admin
           sudo docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }} ./frontend
           sudo docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }} ./backend
+    
+    # docker images scan using trivy
+      - name: Scan admin image for vulnerabilities
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }}
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL,HIGH,MEDIUM'
+          ignore-unfixed: true
+          output: 'scan-results-admin.json'
+
+      - name: Scan frontend image for vulnerabilities
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }}
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL,HIGH,MEDIUM'
+          ignore-unfixed: true
+          output: 'scan-results-frontend.json'
+
+      - name: Scan backend image for vulnerabilities
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }}
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL,HIGH,MEDIUM'
+          ignore-unfixed: true
+          output: 'scan-results-backend.json'
