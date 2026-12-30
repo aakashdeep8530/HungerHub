@@ -33,6 +33,6 @@ jobs:
       # docker build
       - name: Docker image build
         run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }} ./admin
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }} ./frontend
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }} ./backend
+          sudo docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }} ./admin
+          sudo docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }} ./frontend
+          sudo docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }} ./backend
