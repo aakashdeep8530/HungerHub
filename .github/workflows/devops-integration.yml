@@ -67,3 +67,10 @@ jobs:
           severity: 'CRITICAL,HIGH,MEDIUM'
           ignore-unfixed: true
           output: 'scan-results-backend.json'
+
+      - name: Upload scan results as artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: scan-results-admin
+          path: scan-results-*.json
+          retention-days: 7
