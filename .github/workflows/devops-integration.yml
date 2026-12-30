@@ -6,17 +6,33 @@ on:
 jobs:
   checkout:
     runs-on: self-hosted
+
+    # environmet variables
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+    # git clone 
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
+    # sonar scan 
       - name: SonarQube code scan
         uses: SonarSource/sonarqube-scan-action@v9
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
         with:
           args: >
             -Dsonar.projectKey=HungerHub
+
+    # check quality gate
+      - name: check sonarqube quality gate
+        uses: SonarSource/sonarqube-quality-gate-action@v1
+     
+      # docker build
+      - name: Docker image build
+        run: |
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }} ./admin
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }} ./frontend
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }} ./backend
