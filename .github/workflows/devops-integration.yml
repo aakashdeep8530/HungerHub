@@ -1,0 +1,17 @@
+name: CI/CD Pipeline for HungerHub
+on:
+  push:
+    branches:
+      - devops-integration
+jobs:
+  checkout:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        
+    # without using actions/checkout@v7, you can use the following code to checkout the code in the server
+    # steps:
+    #   - name: Checkout code
+    #     runs: |
+    #       git clone https://github.com/aakashdeep8530/HungerHub.git /home/ubuntu/HungerHub
