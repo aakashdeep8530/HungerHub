@@ -29,16 +29,18 @@ jobs:
     # check quality gate
       - name: check sonarqube quality gate
         uses: SonarSource/sonarqube-quality-gate-action@v1
-     
+      
     # docker build
       - name: Docker image build
+        id: build
         run: |
-          sudo docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }} ./admin
-          sudo docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }} ./frontend
-          sudo docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }} ./backend
-    
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }} ./admin
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }} ./frontend
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }} ./backend
+
     # docker images scan using trivy
       - name: Scan admin image for vulnerabilities
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         uses: aquasecurity/trivy-action@master
         with:
           image-ref: ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }}
@@ -49,6 +51,7 @@ jobs:
           output: 'scan-results-admin.json'
 
       - name: Scan frontend image for vulnerabilities
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         uses: aquasecurity/trivy-action@master
         with:
           image-ref: ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }}
@@ -59,6 +62,7 @@ jobs:
           output: 'scan-results-frontend.json'
 
       - name: Scan backend image for vulnerabilities
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         uses: aquasecurity/trivy-action@master
         with:
           image-ref: ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }}
@@ -68,9 +72,11 @@ jobs:
           ignore-unfixed: true
           output: 'scan-results-backend.json'
 
+    # upload scan results as artifacts
       - name: Upload scan results as artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: scan-results-admin
+          name: scan-results
           path: scan-results-*.json
           retention-days: 7
