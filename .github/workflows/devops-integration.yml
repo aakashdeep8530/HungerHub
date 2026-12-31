@@ -80,3 +80,11 @@ jobs:
           name: scan-results
           path: scan-results-*.json
           retention-days: 7
+
+    # send reports to monitoring server
+      - name: Send scan results to monitoring server
+        if: ${{ always() && steps.build.outcome == 'success' }}
+        run: |
+          scp -o BatchMode=yes \
+            scan-results-*.json \
+            ubuntu@52.65.115.186:/home/ubuntu/monitoring/reports/
