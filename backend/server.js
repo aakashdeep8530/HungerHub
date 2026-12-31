@@ -21,6 +21,7 @@ import {
 
 // app config
 const app = express();
+app.disable("x-powered-by");
 const port = process.env.PORT || 4000;
 
 if (!process.env.JWT_SECRET) {
@@ -31,7 +32,12 @@ fs.mkdirSync("uploads", { recursive: true });
 
 // middlewares
 app.use(express.json({ limit: "1mb" }));
-app.use(cors());
+// only the customer website and admin panel may call the API from a browser
+const allowedOrigins = [
+  process.env.FRONTEND_URL || "http://localhost:5173",
+  process.env.ADMIN_URL || "http://localhost:5174",
+].map((url) => url.replace(/\/$/, ""));
+app.use(cors({ origin: allowedOrigins }));
 
 // DB connection
 connectDB();

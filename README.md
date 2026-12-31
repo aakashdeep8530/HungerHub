@@ -175,7 +175,8 @@ Restart the backend after changing any of these.
 | `JWT_EXPIRES_IN` | No | How long a login lasts (default `7d`) |
 | `SALT` | No | bcrypt salt rounds (default `10`) |
 | `STRIPE_SECRET_KEY` | No | Turns on card payments. If empty, only Cash on Delivery is offered |
-| `FRONTEND_URL` | No | Customer website address that Stripe returns to (default `http://localhost:5173`) |
+| `FRONTEND_URL` | No | Customer website address. Allowed to call the API, and Stripe returns to it (default `http://localhost:5173`) |
+| `ADMIN_URL` | No | Admin panel address, allowed to call the API (default `http://localhost:5174`) |
 | `DELIVERY_FEE` | No | Delivery charge in rupees (default `40`) |
 | `FREE_DELIVERY_THRESHOLD` | No | Order value in rupees for free delivery (default `499`) |
 | `CURRENCY` | No | Currency code for payments (default `inr`) |
@@ -275,5 +276,5 @@ Sample promo codes: `WELCOME10`, `FLAT50` and `FEAST20`.
 The application is deployed on Render. When deploying your own copy:
 
 - Set the backend variables above in the hosting settings, with a hosted `MONGO_URL` such as Atlas, a new `JWT_SECRET` and a strong admin password.
-- Set `FRONTEND_URL` on the backend to the live customer website address.
+- Set `FRONTEND_URL` and `ADMIN_URL` on the backend to the live customer website and admin panel addresses. Browsers block requests from any other address.
 - Set `VITE_BACKEND_URL` to the live API address **before** building `frontend` and `admin`.
