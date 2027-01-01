@@ -116,8 +116,9 @@ jobs:
           MONGO_URL: ${{ secrets.MONGO_URL }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
-        run: docker compose -f docker-compose.yml up -d
-
+        run: |
+          docker compose -f docker-compose.yml down --remove-orphans
+          docker compose -f docker-compose.yml up -d
     # remove old unused images
       - name: Clean up old images
         if: always()
