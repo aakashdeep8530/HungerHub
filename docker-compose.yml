@@ -6,8 +6,8 @@ services:
       MONGO_URL: ${MONGO_URL:?missing}
       JWT_SECRET: ${JWT_SECRET:?missing}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
-      FRONTEND_URL: http://localhost:5173
-      ADMIN_URL: http://localhost:5174
+      FRONTEND_URL: http://13.236.117.141:5173
+      ADMIN_URL: http://13.236.117.141:5174
     ports:
       - "4000:4000"
     restart: always
