@@ -10,8 +10,6 @@ services:
       ADMIN_URL: http://localhost:5174
     ports:
       - "4000:4000"
-    volumes:
-      - uploads:/app/uploads
     restart: always
   frontend:
     image: ${DOCKERHUB_USERNAME}/hungerhub-frontend:${TAG}
