@@ -11,6 +11,8 @@ jobs:
     env:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      TAG: ${{ github.run_number }}
 
     # git clone 
     steps:
@@ -105,3 +107,18 @@ jobs:
           docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }}
           docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }}
           docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }}
+
+    # run docker compose on same server
+      - name: Deploy with docker compose
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          TAG: ${{ github.run_number }}
+          MONGO_URL: ${{ secrets.MONGO_URL }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+        run: docker compose -f docker-compose.yml up -d
+
+    # remove old unused images
+      - name: Clean up old images
+        if: always()
+        run: docker image prune -af --filter "until=168h"
