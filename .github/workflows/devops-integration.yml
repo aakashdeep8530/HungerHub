@@ -29,14 +29,14 @@ jobs:
     # check quality gate
       - name: check sonarqube quality gate
         uses: SonarSource/sonarqube-quality-gate-action@v1
-      
+
     # docker build
       - name: Docker image build
         id: build
         run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }} ./admin
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }} ./frontend
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }} ./backend
+          docker build --pull --build-arg VITE_BACKEND_URL=${{ secrets.VITE_BACKEND_URL }} -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }} ./admin
+          docker build --pull --build-arg VITE_BACKEND_URL=${{ secrets.VITE_BACKEND_URL }} -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }} ./frontend
+          docker build --pull -t ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }} ./backend
 
     # docker images scan using trivy
       - name: Scan admin image for vulnerabilities
