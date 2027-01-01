@@ -1,12 +1,12 @@
 # Stage 1: Builder
-FROM node:24-alpine AS builder
+FROM node:24-slim AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm install
 COPY . .
 
 # Stage 2: Final
-FROM node:24-alpine
+FROM node:24-slim
 WORKDIR /app
 RUN chown -R node:node /app
 COPY --from=builder --chown=node:node /app .
