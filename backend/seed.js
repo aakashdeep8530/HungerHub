@@ -1,6 +1,6 @@
 // Usage: npm run seed            (add sample data; existing dishes/coupons are left alone)
 //        npm run seed -- --update-prices   (also reset sample dishes & coupons to the rupee values below)
-// Loads the sample menu (images from the frontend assets folder) and demo promo codes.
+// Loads the sample menu (photos in seed-images/, served at /images by server.js) and demo promo codes.
 // If ADMIN_EMAIL and ADMIN_PASSWORD are set, also creates (or promotes) that admin account.
 // Re-running is safe: existing dishes (matched by name) and coupons (by code) are left alone.
 import "dotenv/config";
@@ -12,7 +12,7 @@ import foodModel from "./models/foodModel.js";
 import couponModel from "./models/couponModel.js";
 import userModel from "./models/userModel.js";
 
-const ASSETS = path.resolve("../frontend/src/assets/frontend_assets");
+const SEED_IMAGES = path.resolve("seed-images");
 
 // [name, image, price (₹), category, isVeg, isBestseller, description]
 const MENU = [
@@ -59,7 +59,6 @@ const COUPONS = [
 const UPDATE_PRICES = process.argv.includes("--update-prices");
 
 await mongoose.connect(process.env.MONGO_URL);
-fs.mkdirSync("uploads", { recursive: true });
 
 let added = 0;
 let repriced = 0;
@@ -72,7 +71,7 @@ for (const [name, img, price, category, isVeg, isBestseller, description] of MEN
     continue;
   }
   const filename = `seed_${img}.png`;
-  fs.copyFileSync(path.join(ASSETS, `${img}.png`), path.join("uploads", filename));
+  if (!fs.existsSync(path.join(SEED_IMAGES, filename))) throw new Error(`Missing seed-images/${filename}`);
   await foodModel.create({ name, image: filename, price, category, isVeg, isBestseller, description });
   added++;
 }
