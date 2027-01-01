@@ -88,3 +88,12 @@ jobs:
           scp -o BatchMode=yes \
             scan-results-*.json \
             ubuntu@52.65.115.186:/home/ubuntu/monitoring/reports/
+            
+    # docker push
+      - name: Docker image push
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          echo "${{ secrets.DOCKERHUB_PASSWORD }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }}
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }}
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }}
