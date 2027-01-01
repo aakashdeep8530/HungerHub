@@ -88,7 +88,7 @@ jobs:
           scp -o BatchMode=yes \
             scan-results-*.json \
             ubuntu@52.65.115.186:/home/ubuntu/monitoring/reports/
-            
+
     # docker push
       - name: Docker image push
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
@@ -97,3 +97,11 @@ jobs:
           docker push ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }}
           docker push ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }}
           docker push ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }}
+   
+    # delete local docker images
+      - name: Delete local docker images
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }}
+          docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }}
+          docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }}
