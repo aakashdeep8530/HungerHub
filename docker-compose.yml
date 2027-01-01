@@ -1,4 +1,5 @@
-name: HungerHub DevOps Integration
+name: hungerhub
+
 services:
   backend:
     image: ${DOCKERHUB_USERNAME}/hungerhub-backend:${TAG}
@@ -10,14 +11,21 @@ services:
       ADMIN_URL: http://13.236.117.141:5174
     ports:
       - "4000:4000"
+    volumes:
+      - uploads:/app/uploads
     restart: always
+
   frontend:
     image: ${DOCKERHUB_USERNAME}/hungerhub-frontend:${TAG}
     ports:
       - "5173:5173"
     restart: always
+
   admin:
     image: ${DOCKERHUB_USERNAME}/hungerhub-admin:${TAG}
     ports:
       - "5174:5174"
     restart: always
+
+volumes:
+  uploads:
