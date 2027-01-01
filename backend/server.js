@@ -45,6 +45,8 @@ connectDB();
 // api endpoints
 app.use("/api/food", foodRouter);
 app.use("/images", express.static("uploads"));
+// sample-menu photos ship inside the image, outside the uploads volume
+app.use("/images", express.static("seed-images"));
 app.use("/api/user", userRouter);
 app.use("/api/cart", cartRouter);
 app.use("/api/order", orderRouter);
