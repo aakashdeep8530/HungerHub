@@ -100,14 +100,6 @@ jobs:
           docker push ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }}
           docker push ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }}
    
-    # delete local docker images
-      - name: Delete local docker images
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: |
-          docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }}
-          docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }}
-          docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }}
-
     # run docker compose on same server
       - name: Deploy with docker compose
         env:
@@ -119,6 +111,15 @@ jobs:
         run: |
           docker compose -f docker-compose.yml down
           docker compose -f docker-compose.yml up -d
+
+    # delete local docker images
+      - name: Delete local docker images
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }}
+          docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }}
+          docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }}
+
     # remove old unused images
       - name: Clean up old images
         if: always()
