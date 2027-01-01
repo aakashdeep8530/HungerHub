@@ -93,7 +93,6 @@ jobs:
 
     # docker push
       - name: Docker image push
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           echo "${{ secrets.DOCKERHUB_PASSWORD }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
           docker push ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }}
@@ -112,15 +111,15 @@ jobs:
           docker compose -f docker-compose.yml down
           docker compose -f docker-compose.yml up -d
 
-    # delete local docker images
-      - name: Delete local docker images
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: |
-          docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-admin:${{ github.run_number }}
-          docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-frontend:${{ github.run_number }}
-          docker rmi ${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-backend:${{ github.run_number }}
-
-    # remove old unused images
+    # keep only the app images that containers are using
       - name: Clean up old images
         if: always()
-        run: docker image prune -af --filter "until=168h"
+        run: |
+          # Docker refuses to remove an image a container uses, so the running version stays
+          docker images --filter "reference=${{ secrets.DOCKERHUB_USERNAME }}/hungerhub-*" \
+            --format '{{.Repository}}:{{.Tag}}' \
+            | xargs -r docker rmi || true
+
+          # untagged leftovers and build cache older than a day
+          docker image prune -f
+          docker builder prune -af --filter "until=24h"
